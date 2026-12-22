@@ -10,7 +10,10 @@ Files: `sitenav.html` (site nav, same markup as /onboarding/), `shell.css` + `sh
 1. Create `diagrams/<map>/map.py` with `build()` returning a dict:
    `key` (nav entry: `impeccable`, `pstack` or a new one you add to `sitenav.html`), `title`, `version`, `subtitle` (html), `svg` (inline `<svg class="map" id="map" viewBox=...>`, every clickable node/group has `data-id`), `mapw` (svg width in px), `css` (your palette + svg styles; set `--c` per node class), `js`, `order` (list of `(n, title, sub, css_class)`), `footer` (html), optional `filter` (`label`, `options=[(value,label,icon_svg)]`) and `legend` (html).
 2. `js` must set `SMPAGE={model:function(id){...}, label:function(id){...}}` and `window.SMDATA={search:{id:text}, filt:{id:[values]}}`. `model(id)` returns `{accent, title, tags, blocks}` (see `skillmap.js` `render`).
-3. Add the page to `.github/workflows/pages.yml` and a card to `diagrams/index.html`.
+3. Add the page to `.github/workflows/pages.yml`.
+4. Add its entry (title, blurb, path, thumb, logo) to the registry `maps.json`, and a 960x600 thumb.
+5. Run `python3 diagrams/_shared/sync_explore.py`, then `python3 diagrams/_shared/build_skillmap.py <map>`.
+   A data-only map (`map.json`, see below) follows the same steps.
 
 ## Canvas mode and collapsible groups
 `canvas.js` adds a Canvas toggle (pan, wheel/pinch zoom, +/−/Fit, drag a group or node, Reset layout) and a chevron per group. Layout, collapse state and zoom are saved per page in localStorage. To support it, mark up the svg:
